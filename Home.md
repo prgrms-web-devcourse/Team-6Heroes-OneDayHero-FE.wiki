@@ -1,1 +1,1 @@
-Welcome to the Team-slxSix-OneDayHero wiki!
+## 회의록 정리
