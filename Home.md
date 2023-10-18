@@ -1,1 +1,2 @@
 ## 회의록 정리
+[2023.10.18 수](https://github.com/prgrms-web-devcourse/Team-slxSix-OneDayHero/wiki/2023.-10.-18-%EC%88%98)
