@@ -2,4 +2,4 @@
 
 ## [기술 정리](https://github.com/prgrms-web-devcourse/Team-6Heroes-OneDayHero-FE/wiki/%EA%B8%B0%EC%88%A0-%EC%A0%95%EB%A6%AC)
 
-## 회의록 정리
+## [회의록 정리](https://github.com/prgrms-web-devcourse/Team-6Heroes-OneDayHero-FE/wiki/%ED%9A%8C%EC%9D%98%EB%A1%9D-%EC%A0%95%EB%A6%AC)
