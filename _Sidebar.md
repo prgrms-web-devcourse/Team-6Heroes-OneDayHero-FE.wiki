@@ -1,4 +1,4 @@
-## [ONE DAY HERO](https://github.com/prgrms-web-devcourse/Team-6Heroes-OneDayHero-FE/wiki)
+# [ONE DAY HERO](https://github.com/prgrms-web-devcourse/Team-6Heroes-OneDayHero-FE/wiki)
 
 ## HOME
 
