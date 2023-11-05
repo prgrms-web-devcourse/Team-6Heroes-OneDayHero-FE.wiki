@@ -6,7 +6,7 @@
   [팀 개발 규칙](https://github.com/prgrms-web-devcourse/Team-6Heroes-OneDayHero-FE/wiki/%ED%8C%80-%EA%B0%9C%EB%B0%9C-%EA%B7%9C%EC%B9%99)
 
 * ### [기술 정리](https://github.com/prgrms-web-devcourse/Team-6Heroes-OneDayHero-FE/wiki/%EA%B8%B0%EC%88%A0-%EC%A0%95%EB%A6%AC)
-  [기술 스택](https://github.com/prgrms-web-devcourse/Team-6Heroes-OneDayHero-FE/wiki/%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%85%8D)
+  [기술 스택](https://github.com/prgrms-web-devcourse/Team-6Heroes-OneDayHero-FE/wiki/%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D)
 
   [트러블 슈팅](https://github.com/prgrms-web-devcourse/Team-6Heroes-OneDayHero-FE/wiki/%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85)
 
