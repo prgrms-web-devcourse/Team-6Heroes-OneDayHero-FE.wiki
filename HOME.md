@@ -9,3 +9,4 @@
   * [회의록 보관소](https://github.com/prgrms-web-devcourse/Team-6Heroes-OneDayHero-FE/wiki/%ED%9A%8C%EC%9D%98%EB%A1%9D-%EB%B3%B4%EA%B4%80%EC%86%8C)
 
 ## 학습 기록
+  * [Mock](https://github.com/prgrms-web-devcourse/Team-6Heroes-OneDayHero-FE/wiki/%ED%95%99%EC%8A%B5-%EA%B8%B0%EB%A1%9D)
