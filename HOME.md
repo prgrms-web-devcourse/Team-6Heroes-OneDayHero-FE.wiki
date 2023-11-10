@@ -10,3 +10,4 @@
 
 ## 학습 기록
   * [Mock](https://github.com/prgrms-web-devcourse/Team-6Heroes-OneDayHero-FE/wiki/%ED%95%99%EC%8A%B5-%EA%B8%B0%EB%A1%9D)
+  * [Horizontal Scroll](https://github.com/prgrms-web-devcourse/Team-6Heroes-OneDayHero-FE/wiki/%EA%B0%80%EB%A1%9C-%EC%8A%A4%ED%81%AC%EB%A1%A4)
