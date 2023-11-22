@@ -189,6 +189,10 @@ const returnMethods = {
 
 `data`: 응답으로 온 데이터의 content 필드 요소가 저장. 다음 페이지를 fetch 하면 데이터가 뒤에 추가됨. state 기반이므로 업데이트 시 리렌더링 작동.
 
-`fetchNextPage`: 다음 페이지를 불러오는 함수. observer나 더보기 버튼에 사용. 요청 실패시 isError를 true로 반환.
+`fetchNextPage`: 다음 페이지를 불러오는 함수. observer는 자동으로 이 함수를 실행시키므로 더보기 버튼 등 직접적인 요청에 사용. 요청 실패시 isError를 true로 반환.
 
 `hasNextPage`: 다음 페이지가 존재하는지. 마지막 페이지라면 false.
+
+`setSearchParams`: url에 쿼리 스트링을 설정하고 fetch를 초기화.
+
+`isLoading`: fetch가 진행 중 인지에 대한 값.
