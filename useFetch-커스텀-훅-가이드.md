@@ -124,13 +124,16 @@ pagenation 방식으로 응답하는 api의 데이터 관리를 추상화하기 
 ### 인자 타입
 
 ```tsx
-export const useInfiniteFetch = async <
+type useInfiniteFetchProps = {
+  pathname: string;
+  size: number;
+  observerRef?: MutableRefObject<HTMLDivElement | null>;
+  options?: RequestInit;
+};
+
+export const useInfiniteFetch = <
   T extends { data: { content: any[]; last: boolean } }
->(
-  pathname: string,
-  size: number,
-  options?: RequestInit
-)
+>({
 ```
 
 `T`: pagenation 방식의 api 응답 타입. data 객체 안에 content와 last 필드가 있어야한다.
@@ -139,35 +142,52 @@ export const useInfiniteFetch = async <
 
 `size`: 한 번마다 요청할 데이터 아이템의 개수
 
+`observerRef`: IntersectionObserver 가 연결될 요소의 Ref
+
 `options`: fetch에 들어갈 options
 
 ### 반환 타입
 
 ```tsx
 const returnMethods = {
-  data: <T["data"]["content"]>[],
-  fetchNextPage: async () => {
-    if (!returnMethods.hasNextPage) return { isError: true };
+    data,
+    fetchNextPage: async () => {
+      if (!hasNextPageRef.current) return { isError: true };
 
-    const { isError, response } = await (useFetch<T>).call(
-      null,
-      `${pathname}?page=${page}&size=${size}&sort=`,
-      options
-    );
+      isLoadingRef.current = true;
 
-    if (!isError && response) {
-      returnMethods.data.push(...response.data.content);
-      returnMethods.hasNextPage = !response.data.last;
-      page += 1;
-    }
+      const { isError, response } = await (useFetch<T>).call(
+        null,
+        `${pathname}${pathname.includes("?") ? "&" : "?"}page=${
+          pageRef.current
+        }&size=${size}&sort=${searchParamsRef.current.length > 0 ? "&" : ""}${
+          searchParamsRef.current
+        }`,
+        options
+      );
 
-    return { isError };
-  },
-  hasNextPage: true
-};
+      if (!isError && response) {
+        setData((prev) => [...prev, ...response.data.content]);
+        hasNextPageRef.current = !response.data.last;
+        pageRef.current += 1;
+      }
+
+      isLoadingRef.current = false;
+
+      return { isError };
+    },
+    hasNextPage: hasNextPageRef.current,
+    setSearchParams: (newSearchParams: string) => {
+      searchParamsRef.current = newSearchParams;
+      pageRef.current = 0;
+
+      returnMethods.fetchNextPage();
+    },
+    isLoading: isLoadingRef.current
+  };
 ```
 
-`data`: 응답으로 온 데이터의 content 필드 요소가 저장. 다음 페이지를 fetch 하면 데이터가 뒤에 push되어 추가됨
+`data`: 응답으로 온 데이터의 content 필드 요소가 저장. 다음 페이지를 fetch 하면 데이터가 뒤에 추가됨. state 기반이므로 업데이트 시 리렌더링 작동.
 
 `fetchNextPage`: 다음 페이지를 불러오는 함수. observer나 더보기 버튼에 사용. 요청 실패시 isError를 true로 반환.
 
